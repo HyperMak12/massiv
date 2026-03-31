@@ -31,29 +31,32 @@ using namespace std;
 //        }
 //    }
 //}
-//#include <string>
-//bool isHex(char c) {
-//    return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
-//}
-//
-//int main() {
-//    string text = "#f6F601, #000, #fff, #A8A8A8.Ошибки: #1234, #abcde, #gggggg";
-//    for (int i = 0; i < text.length(); i++) {
-//        if (text[i] == '#') {
-//            int count = 0;
-//            int j = i + 1;
-//
-//            while (j < text.length() && isHex(text[j])) {
-//                count++;
-//                j++;
-//            }
-//            bool isBoundary = (j == text.length() || !isalnum(text[j]));
-//            if (isBoundary && (count == 3 || count == 6)) {
-//                cout << text.substr(i, count + 1) << endl;
-//                i += count;
-//            }
-//        }
-//    }
-//    return 0;
-//}
+#include <string>
+bool hex(char c) {
+    return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
+}
+bool checksym(char c) {
+    return (c >= 'a' && c <= 'z') ||
+        (c >= 'A' && c <= 'Z') ||
+        (c >= '0' && c <= '9');
+}
+int main() {
+    string text = "#f6F601, #000, #fff, #A8A8A8.Ошибки: #1234, #abcde, #gggggg";
+    for (int i = 0; i < text.length(); i++) {
+        if (text[i] == '#') {
+            int count = 0;
+            int j = i + 1;
+            while (j < text.length() && hex(text[j])) {
+                count++;
+                j++;
+            }
+            bool bound = (j == text.length() || !checksym(text[j]));
+            if (bound && (count == 3 || count == 6)) {
+                cout << text.substr(i, count + 1) << endl;
+                i += count;
+            }
+        }
+    }
+    return 0;
+}
 
